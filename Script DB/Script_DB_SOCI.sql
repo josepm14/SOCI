@@ -8,9 +8,20 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
-DROP DATABASE IF EXISTS soci_db;
-CREATE DATABASE soci_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS soci_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE soci_db;
+
+DROP TABLE IF EXISTS Backups_Sistema;
+DROP TABLE IF EXISTS Auditoria_Logs;
+DROP TABLE IF EXISTS Documentos_Academicos;
+DROP TABLE IF EXISTS Docente_Unidad;
+DROP TABLE IF EXISTS Historial_Cargas_CNOF;
+DROP TABLE IF EXISTS Indicadores_Logro;
+DROP TABLE IF EXISTS Unidades_Didacticas;
+DROP TABLE IF EXISTS Programas_Estudio;
+DROP TABLE IF EXISTS Usuarios;
+DROP TABLE IF EXISTS Roles;
+DROP TABLE IF EXISTS Instituciones;
 
 -- =================================================================================
 -- 1. ENTIDAD: Instituciones (HU-01, HU-04, HU-05)
@@ -255,7 +266,8 @@ INSERT INTO Usuarios (id, institucion_id, rol_id, nombre, email, password_hash, 
 (1, 1, 1, 'José Eriberto Pinares Mejía', 'admin@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 1),
 (2, 1, 2, 'Director Académico General', 'director@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 1),
 (3, 1, 3, 'Ana Pérez García', 'ana.perez@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 1),
-(4, 1, 3, 'Carlos Mendoza Ruiz', 'carlos.mendoza@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 1);
+(4, 1, 3, 'Carlos Mendoza Ruiz', 'carlos.mendoza@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 1),
+(5, 1, 3, 'María López Torres (Inactivo)', 'maria.lopez@iestp.edu.pe', '$2y$10$8S4S.l3lZLG5RvVl82WEDebBRWgg0mWmdRB0miRa8SgaX1uKt7HS6', 0);
 
 -- 4. Programas de Estudio (Alineados al CNOF)
 INSERT INTO Programas_Estudio (id, institucion_id, nombre_programa, codigo_cnof, nivel_formativo, unidad_competencia_general) VALUES
@@ -356,7 +368,10 @@ VALUES
 -- 8. Bitácora de Auditoría Inicial (UI Mockup 14.2)
 INSERT INTO Auditoria_Logs (usuario_id, modulo, accion, detalle, ip_address, timestamp) VALUES
 (1, 'Sistema', 'Inició sesión', 'Acceso al sistema', '192.168.1.45', '2025-11-30 14:32:17'),
-(2, 'Usuarios', 'Registró usuario', 'Nuevo usuario: Ana Pérez García', '192.168.1.78', '2025-11-30 13:20:05'),
+(2, 'Usuarios', 'Registró usuario', 'Nuevo usuario: Juan Pérez', '192.168.1.78', '2025-11-30 13:20:05'),
+(1, 'Usuarios', 'Actualizó datos', 'Perfil de usuario', '192.168.1.45', '2025-11-30 11:15:42'),
+(2, 'Reportes', 'Generó reporte', 'Reporte de matrículas', '192.168.1.62', '2025-11-29 17:50:21'),
+(1, 'Académico', 'Desactivó registro', 'Curso: Dibujo Básico (Soft Delete)', '192.168.1.45', '2025-11-29 16:37:10'),
 (2, 'CNOF', 'Cargó programa de estudio', 'Archivo: programa_estudios_2025.xlsx', '192.168.1.78', '2025-11-30 10:24:00'),
 (3, 'IA-RAG', 'Generó sílabo', 'Unidad Didáctica: Cocina Peruana (13.4s)', '192.168.1.90', '2025-11-30 10:25:00');
 
