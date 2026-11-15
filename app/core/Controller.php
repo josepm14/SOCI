@@ -57,4 +57,26 @@ class Controller
         unset($_SESSION['flash']);
         return $flash;
     }
+
+    /**
+     * Retorna el usuario autenticado en la sesión activa
+     */
+    protected function currentUser(): array
+    {
+        return $_SESSION['user'] ?? [];
+    }
+
+    /**
+     * Renderiza una vista inyectando automáticamente $user y $flash para el layout maestro
+     */
+    protected function render(string $viewPath, array $data = [], ?string $layout = 'main'): void
+    {
+        if (!isset($data['user'])) {
+            $data['user'] = $this->currentUser();
+        }
+        if (!isset($data['flash'])) {
+            $data['flash'] = $this->getFlash();
+        }
+        $this->view($viewPath, $data, $layout);
+    }
 }
