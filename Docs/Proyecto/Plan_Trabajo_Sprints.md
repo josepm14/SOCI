@@ -103,18 +103,18 @@ flowchart LR
 
 ---
 
-### 📚 SPRINT 2: Gestión Documental Base — *Carga CNOF y SaaS B2B* (13 SP | 35 Horas)
+### 📚 SPRINT 2: Gestión Documental Base — *Carga CNOF y SaaS B2B* (13 SP | 35 Horas) ✅ COMPLETADO
 **Entregable (Hito 2):** Módulos de Administración B2B y Dirección Académica (`HU-04`, `HU-05`, `HU-06` y `HU-07`) probados en Docker.
 
 - **T2.1: Instituciones, Suscripciones B2B y CRUDs con Soft Delete — [HU-04.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-04.md) y [HU-05.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-05.md) (5 SP - 15h)**
-  - [ ] Implementar CRUD de Instituciones (`HU-04`): modal MD3 (`backdrop-blur-sm bg-slate-900/50`) de alta con RUC único de 11 dígitos (`RN-02`, `Escenario 1`), renovación de `suscripcion_fin` (`Escenario 2`), badges semánticos (`emerald-600`, `amber-600`, `red-600`), aislamiento multi-institución (`RN-03`) y bloqueo automático de acceso a docentes/directores cuando la suscripción esté vencida (`Escenario 3`, `RN-01`).
-  - [ ] Implementar CRUDs maestros de Usuarios, Roles y Programas (`HU-05`): Data Tables paginadas (máx. 15 registros), botones Ghost `text-blue-600`, formularios con sentencias preparadas PDO (`RN-02`, `RN-03`), filtros dinámicos (`Escenario 3`) y baja lógica **Soft Delete (`estado = 0`)** prohibiendo borrados en cascada (`Escenario 2`, `RN-01`).
+  - [x] Implementar CRUD de Instituciones (`HU-04`): modal MD3 (`backdrop-blur-sm bg-slate-900/50`) de alta con RUC único de 11 dígitos (`RN-02`, `Escenario 1`), renovación de `suscripcion_fin` (`Escenario 2`), badges semánticos (`emerald-600`, `amber-600`, `red-600`), aislamiento multi-institución (`RN-03`) y bloqueo automático de acceso a docentes/directores cuando la suscripción esté vencida (`Escenario 3`, `RN-01`).
+  - [x] Implementar CRUDs maestros de Usuarios, Roles y Programas (`HU-05`): Data Tables paginadas (máx. 15 registros), botones Ghost `text-blue-600`, formularios con sentencias preparadas PDO (`RN-02`, `RN-03`), filtros dinámicos (`Escenario 3`) y baja lógica **Soft Delete (`estado = 0`)** prohibiendo borrados en cascada (`Escenario 2`, `RN-01`).
 - **T2.2: Carga Masiva y Estructurada de Programas CNOF — [HU-06.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-06.md) (5 SP - 12h)**
-  - [ ] Construir interfaz **Carga de Programas de Estudio (UI 14.3)** con iconos Material Symbols (`school`, `gavel`), zona *Drag & Drop* (máx. 10 MB, `RN-03`), checklist *"Estructura del Archivo"* (`CNOF`, `Competencias`, `Indicadores`, `Contenidos`, `Bibliografía`) y Data Table *"Historial de Cargas"* (máx. 15 registros).
-  - [ ] Implementar procesador de archivos `.csv`/`.json` (`Escenario 1`) con validación de esquema `UI-02` que muestre una In-page Alert roja (`bg-red-50 text-red-700 border-red-200`) con el mensaje *"Estructura de archivo inválida."* (`Escenario 2`), formulario de registro individual (`Escenario 3`), unicidad de `codigo_cnof` (`RN-02`) y bloqueo de edición para el rol Docente (`Escenario 4`, `RN-01`).
+  - [x] Construir interfaz **Carga de Programas de Estudio (UI 14.3)** con iconos Material Symbols (`school`, `gavel`), zona *Drag & Drop* (máx. 10 MB, `RN-03`), checklist *"Estructura del Archivo"* (`CNOF`, `Competencias`, `Indicadores`, `Contenidos`, `Bibliografía`) y Data Table *"Historial de Cargas"* (máx. 15 registros).
+  - [x] Implementar procesador de archivos `.csv`/`.json` (`Escenario 1`) con validación de esquema `UI-02` que muestre una In-page Alert roja (`bg-red-50 text-red-700 border-red-200`) con el mensaje *"Estructura de archivo inválida."* (`Escenario 2`), formulario de registro individual (`Escenario 3`), unicidad de `codigo_cnof` (`RN-02`) y bloqueo de edición para el rol Docente (`Escenario 4`, `RN-01`).
 - **T2.3: Autorización de Docentes y Asignación de Unidades Didácticas — [HU-07.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-07.md) (3 SP - 8h)**
-  - [ ] Construir vista **Asignación de Programas a Docentes (UI 14.4)**: paneles en superficie `bg-white` de *Programas de Estudio* y *Docentes Disponibles* (solo docentes activos de la misma institución, `RN-02`), vinculación por semestre sin duplicados con Snackbar de éxito (`Escenario 1`, `RN-03`), edición/eliminación de asignaciones (`Escenario 3`) y filtro global para que cada docente visualice únicamente sus unidades asignadas (`Escenario 2`, `RN-01`).
-  - [ ] **Pruebas en Docker (Sprint 2):** Validar en `http://localhost:8080` todos los escenarios de `HU-04`, `HU-05`, `HU-06` y `HU-07`.
+  - [x] Construir vista **Asignación de Programas a Docentes (UI 14.4)**: paneles en superficie `bg-white` de *Programas de Estudio* y *Docentes Disponibles* (solo docentes activos de la misma institución, `RN-02`), vinculación por semestre sin duplicados con Snackbar de éxito (`Escenario 1`, `RN-03`), edición/eliminación de asignaciones (`Escenario 3`) y filtro global para que cada docente visualice únicamente sus unidades asignadas (`Escenario 2`, `RN-01`).
+  - [x] **Pruebas en Docker (Sprint 2):** Validar en `http://localhost:8080` todos los escenarios de `HU-04`, `HU-05`, `HU-06` y `HU-07`.
 
 ---
 

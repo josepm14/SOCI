@@ -28,23 +28,27 @@
 <?php if ($user['rol'] === 'Administrador'): ?>
     <!-- Tarjetas de Métricas del Administrador Global -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/admin/instituciones') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">IESTP Activos</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">IESTP Activos</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">domain</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['instituciones_activas'] ?></p>
-            <p class="text-xs text-emerald-600 font-medium mt-1">Suscripciones B2B vigentes</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Suscripciones B2B (HU-04) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/admin/usuarios') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Usuarios Activos</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Usuarios Activos</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">group</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['usuarios_activos'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Control RBAC + Bcrypt</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                CRUDs Soft Delete (HU-05) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
@@ -127,32 +131,36 @@
 <?php elseif ($user['rol'] === 'Director'): ?>
     <!-- Dashboard para el Rol Director -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/director/cnof') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Programas CNOF</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Programas CNOF</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">school</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['programas_cnof'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Cargados en el instituto</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Cargar Plan CNOF (HU-06) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/director/cnof') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Unidades Didácticas</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Unidades Didácticas</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">menu_book</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['unidades_didacticas'] ?></p>
             <p class="text-xs text-slate-500 mt-1">Con contexto estricto CNOF</p>
-        </div>
+        </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/director/asignacion') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Docentes Activos</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Docentes Activos</span>
                 <span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-2 rounded-lg">assignment_ind</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['docentes_activos'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Habilitados en el IESTP</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Asignar Unidades (HU-07) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">

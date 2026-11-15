@@ -26,10 +26,14 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+use App\Controllers\AsignacionController;
 use App\Controllers\AuditoriaController;
 use App\Controllers\AuthController;
 use App\Controllers\BackupController;
+use App\Controllers\CnofController;
 use App\Controllers\DashboardController;
+use App\Controllers\InstitucionController;
+use App\Controllers\UsuarioCrudController;
 use App\Core\Router;
 
 $router = new Router();
@@ -49,7 +53,6 @@ $router->get('/dashboard', [DashboardController::class, 'index'], ['Administrado
 
 // =========================================================================
 // SPRINT 1: MÓDULO DE AUDITORÍA DE LOGS (HU-02) Y BACKUPS SQL (HU-03)
-// Acceso exclusivo restringido por RBAC al rol Administrador
 // =========================================================================
 $router->get('/admin/auditoria', [AuditoriaController::class, 'index'], ['Administrador']);
 $router->get('/admin/auditoria/export', [AuditoriaController::class, 'export'], ['Administrador']);
@@ -57,5 +60,30 @@ $router->get('/admin/auditoria/export', [AuditoriaController::class, 'export'], 
 $router->get('/admin/backups', [BackupController::class, 'index'], ['Administrador']);
 $router->post('/admin/backups/generate', [BackupController::class, 'generate'], ['Administrador']);
 $router->get('/admin/backups/download', [BackupController::class, 'download'], ['Administrador']);
+
+// =========================================================================
+// SPRINT 2: GESTIÓN DOCUMENTAL BASE, SUSCRIPCIONES B2B Y CNOF (HU-04 a HU-07)
+// =========================================================================
+// HU-04: Instituciones (IESTP) y Suscripciones Globales B2B
+$router->get('/admin/instituciones', [InstitucionController::class, 'index'], ['Administrador']);
+$router->post('/admin/instituciones/save', [InstitucionController::class, 'save'], ['Administrador']);
+$router->post('/admin/instituciones/toggle', [InstitucionController::class, 'toggle'], ['Administrador']);
+
+// HU-05: Administración de Usuarios y CRUDs Base con Soft Delete
+$router->get('/admin/usuarios', [UsuarioCrudController::class, 'index'], ['Administrador']);
+$router->post('/admin/usuarios/save', [UsuarioCrudController::class, 'save'], ['Administrador']);
+$router->post('/admin/usuarios/toggle', [UsuarioCrudController::class, 'toggle'], ['Administrador']);
+
+// HU-06: Carga de Programas de Estudio CNOF (Director/Admin cargan; Docente consulta en modo Solo Lectura RN-01)
+$router->get('/director/cnof', [CnofController::class, 'index'], ['Administrador', 'Director', 'Docente']);
+$router->post('/director/cnof/upload', [CnofController::class, 'upload'], ['Administrador', 'Director']);
+$router->post('/director/cnof/save-manual', [CnofController::class, 'saveManual'], ['Administrador', 'Director']);
+$router->get('/director/cnof/template', [CnofController::class, 'downloadTemplate'], ['Administrador', 'Director']);
+
+// HU-07: Autorización de Docentes y Asignación de Unidades Didácticas
+$router->get('/director/asignacion', [AsignacionController::class, 'index'], ['Administrador', 'Director']);
+$router->post('/director/asignacion/store', [AsignacionController::class, 'store'], ['Administrador', 'Director']);
+$router->post('/director/asignacion/toggle-docente', [AsignacionController::class, 'toggleDocente'], ['Administrador', 'Director']);
+$router->post('/director/asignacion/remove', [AsignacionController::class, 'remove'], ['Administrador', 'Director']);
 
 $router->dispatch();

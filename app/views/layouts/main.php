@@ -133,21 +133,21 @@
                     <div class="pt-3 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                         SaaS B2B (Sprint 2)
                     </div>
-                    <a href="<?= url('/dashboard') ?>#sprint2"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/admin/instituciones') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'instituciones' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">domain</span>
                             <span>Instituciones B2B</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-04</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'instituciones' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-04</span>
                     </a>
-                    <a href="<?= url('/dashboard') ?>#sprint2"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/admin/usuarios') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'usuarios' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">group</span>
                             <span>Usuarios y CRUDs</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-05</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'usuarios' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-05</span>
                     </a>
                 <?php endif; ?>
 
@@ -155,21 +155,35 @@
                     <div class="pt-3 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                         Gestión Curricular CNOF
                     </div>
-                    <a href="<?= url('/dashboard') ?>#cnof"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/director/cnof') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'cnof' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">school</span>
                             <span>Carga de Programas</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-06</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'cnof' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-06</span>
                     </a>
-                    <a href="<?= url('/dashboard') ?>#asignacion"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/director/asignacion') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'asignacion' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">assignment_ind</span>
                             <span>Asignación Docente</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-07</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'asignacion' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-07</span>
+                    </a>
+                <?php endif; ?>
+
+                <?php if (($user['rol'] ?? '') === 'Docente'): ?>
+                    <div class="pt-3 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Catálogo Oficial
+                    </div>
+                    <a href="<?= url('/director/cnof') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'cnof' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
+                        <span class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-xl">school</span>
+                            <span>Catálogo CNOF (Lectura)</span>
+                        </span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-06</span>
                     </a>
                 <?php endif; ?>
 
