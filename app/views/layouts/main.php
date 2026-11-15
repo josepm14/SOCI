@@ -187,25 +187,25 @@
                     </a>
                 <?php endif; ?>
 
-                <?php if (($user['rol'] ?? '') === 'Docente' || ($user['rol'] ?? '') === 'Administrador'): ?>
+                <?php if (($user['rol'] ?? '') === 'Docente' || ($user['rol'] ?? '') === 'Administrador' || ($user['rol'] ?? '') === 'Director'): ?>
                     <div class="pt-3 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                         Copilotaje Pedagógico IA
                     </div>
-                    <a href="<?= url('/dashboard') ?>#silabo"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/docente/silabo') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'silabo' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">smart_toy</span>
                             <span>Sílabo Asistido IA</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-08</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'silabo' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-08</span>
                     </a>
-                    <a href="<?= url('/dashboard') ?>#sesion"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/docente/sesion') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'sesion' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">auto_awesome</span>
                             <span>Sesiones de Aprendizaje</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-09</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'sesion' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-09</span>
                     </a>
                     <a href="<?= url('/dashboard') ?>#evaluacion"
                        class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">

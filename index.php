@@ -33,6 +33,8 @@ use App\Controllers\BackupController;
 use App\Controllers\CnofController;
 use App\Controllers\DashboardController;
 use App\Controllers\InstitucionController;
+use App\Controllers\SesionController;
+use App\Controllers\SilaboController;
 use App\Controllers\UsuarioCrudController;
 use App\Core\Router;
 
@@ -85,5 +87,22 @@ $router->get('/director/asignacion', [AsignacionController::class, 'index'], ['A
 $router->post('/director/asignacion/store', [AsignacionController::class, 'store'], ['Administrador', 'Director']);
 $router->post('/director/asignacion/toggle-docente', [AsignacionController::class, 'toggleDocente'], ['Administrador', 'Director']);
 $router->post('/director/asignacion/remove', [AsignacionController::class, 'remove'], ['Administrador', 'Director']);
+
+// =========================================================================
+// SPRINT 3: MOTOR DE IA — CORE RAG, SÍLABO (HU-08) Y SESIONES (HU-09)
+// =========================================================================
+// HU-08: Generación Asistida y Edición de Sílabo Institucional
+$router->get('/docente/silabo', [SilaboController::class, 'index'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/silabo/generate', [SilaboController::class, 'generate'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/silabo/save', [SilaboController::class, 'save'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/silabo/restore', [SilaboController::class, 'restore'], ['Administrador', 'Director', 'Docente']);
+$router->get('/docente/silabo/export', [SilaboController::class, 'export'], ['Administrador', 'Director', 'Docente']);
+
+// HU-09: Generación Asistida y Edición Modular de Sesión de Aprendizaje
+$router->get('/docente/sesion', [SesionController::class, 'index'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/sesion/generate', [SesionController::class, 'generate'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/sesion/regenerate-block', [SesionController::class, 'regenerateBlock'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/sesion/save', [SesionController::class, 'save'], ['Administrador', 'Director', 'Docente']);
+$router->get('/docente/sesion/export', [SesionController::class, 'export'], ['Administrador', 'Director', 'Docente']);
 
 $router->dispatch();

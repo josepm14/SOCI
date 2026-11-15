@@ -184,23 +184,27 @@
             <p class="text-xs text-slate-500 mt-1">Semestre lectivo activo</p>
         </div>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/docente/silabo') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sílabos IA (HU-08)</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Sílabos IA (HU-08)</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">smart_toy</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['silabos'] ?></p>
-            <p class="text-xs text-emerald-600 font-medium mt-1">Validados por Guardrail</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Abrir Workspace Sílabo <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/docente/sesion') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sesiones IA (HU-09)</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Sesiones IA (HU-09)</span>
                 <span class="material-symbols-outlined text-blue-700 bg-blue-50 p-2 rounded-lg">auto_awesome</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['sesiones'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Inicio, Desarrollo y Cierre</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Abrir Workspace Sesiones <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between">
@@ -228,6 +232,7 @@
                         <th class="py-3 px-4">Semestre</th>
                         <th class="py-3 px-4">Créditos / Horas</th>
                         <th class="py-3 px-4">Estado Sílabo</th>
+                        <th class="py-3 px-4 text-right">Copilotaje IA</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 text-sm">
@@ -248,6 +253,18 @@
                                         <span class="material-symbols-outlined text-sm">pending</span> Pendiente
                                     </span>
                                 <?php endif; ?>
+                            </td>
+                            <td class="py-3 px-4 text-right">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <a href="<?= url('/docente/silabo?du_id=' . (int)$unit['docente_unidad_id']) ?>"
+                                       class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold">
+                                        Sílabo (HU-08)
+                                    </a>
+                                    <a href="<?= url('/docente/sesion?du_id=' . (int)$unit['docente_unidad_id']) ?>"
+                                       class="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                                        Sesión (HU-09)
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
