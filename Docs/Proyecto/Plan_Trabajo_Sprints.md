@@ -132,15 +132,15 @@ flowchart LR
 
 ---
 
-### 📊 SPRINT 4: Evaluación, Exportación y Despliegue — *Cierre MVP* (13 SP | 35 Horas)
+### 📊 SPRINT 4: Evaluación, Exportación y Despliegue — *Cierre MVP* (13 SP | 35 Horas) ✅ COMPLETADO
 **Entregable (Hito 4):** Generador de Instrumentos (`HU-10`), Exportación Institucional (`PDF/Word/CSV`) y Repositorio Histórico (`HU-11`) probados en Docker.
 
 - **T4.1: Generador de Instrumentos de Evaluación Vigesimales — [HU-10.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-10.md) (5 SP - 15h)**
-  - [ ] Construir **Workspace de Instrumentos de Evaluación (UI 14.9)**: anclaje estricto al Indicador de Logro y Contenidos de una Sesión guardada (`Escenario 1`, `RN-02`), selector de *"Lista de Cotejo"* (Sí/No) o *"Rúbrica Analítica"* (Inicio, Proceso, Logrado) (`Escenario 2`), **Skeletons** de carga y Data Table matricial con encabezado institucional, criterios dinámicos, columna *"Puntaje Total"* y filas numeradas de *"Nombres y Apellidos"* (`Escenario 3`).
-  - [ ] Implementar edición manual en la tabla y recálculo automático vigesimal obligatorio (**20 puntos**), mostrando In-page Alert `bg-red-50 text-red-700 border-red-200` (*"El instrumento de evaluación debe totalizar 20 puntos."*) y aplicando **Poka-Yoke (`disabled`)** si no cuadra (`Escenario 4`, `RN-01`).
+  - [x] Construir **Workspace de Instrumentos de Evaluación (UI 14.9)**: anclaje estricto al Indicador de Logro y Contenidos de una Sesión guardada (`Escenario 1`, `RN-02`), selector de *"Lista de Cotejo"* (Sí/No) o *"Rúbrica Analítica"* (Inicio, Proceso, Logrado) (`Escenario 2`), **Skeletons** de carga y Data Table matricial con encabezado institucional, criterios dinámicos, columna *"Puntaje Total"* y filas numeradas de *"Nombres y Apellidos"* (`Escenario 3`).
+  - [x] Implementar edición manual en la tabla y recálculo automático vigesimal obligatorio (**20 puntos**), mostrando In-page Alert `bg-red-50 text-red-700 border-red-200` (*"El instrumento de evaluación debe totalizar 20 puntos."*) y aplicando **Poka-Yoke (`disabled`)** si no cuadra (`Escenario 4`, `RN-01`).
 - **T4.2: Motor de Exportación Documental Normada (`HU-08 E4`, `HU-09 RN-04`, `HU-10 RN-03`) (3 SP - 10h)**
-  - [ ] Implementar exportación en **PDF y Word** para Sílabos (`HU-08 Escenario 4`) y Sesiones (`HU-09 RN-04`, con marca de agua *"BORRADOR"* que solo se retira cuando la sesión está en estado `Aprobado`), respetando márgenes, logotipos del IESTP y bloques de firmas.
-  - [ ] Implementar exportación en **PDF** (impresión y firma) y **Excel / CSV** (registro digital de notas) para las Listas de Cotejo y Rúbricas (`HU-10 RN-03`).
+  - [x] Implementar exportación en **PDF y Word** para Sílabos (`HU-08 Escenario 4`) y Sesiones (`HU-09 RN-04`, con marca de agua *"BORRADOR"* que solo se retira cuando la sesión está en estado `Aprobado`), respetando márgenes, logotipos del IESTP y bloques de firmas.
+  - [x] Implementar exportación en **PDF** (impresión y firma) y **Excel / CSV** (registro digital de notas) para las Listas de Cotejo y Rúbricas (`HU-10 RN-03`).
 - **T4.3: Repositorio Histórico Institucional y QA Final — [HU-11.md](file:///c:/xampp/htdocs/SOCI/Docs/HU/HU-11.md) (5 SP - 10h)**
-  - [ ] Construir **Repositorio Histórico (`HU-11`)**: Data Table con Zebra-striping (`even:bg-slate-50`), `hover:bg-blue-50` y **paginación de máximo 15 registros por vista**, filtrado por semestre, programa, unidad didáctica y tipo (`Escenario 1`), modal de vista previa y descarga PDF desde `contenido_json` (`Escenario 2`, `RN-02`), visibilidad por rol (`RN-03`) y bloqueo estricto de **solo lectura** para semestres cerrados (`semestre_cerrado = 1`, `Escenario 3`, `RN-01`).
-  - [ ] **Pruebas E2E en Docker (Sprint 4):** Validar en `http://localhost:8080` todos los escenarios de `HU-10`, `HU-11` y el cumplimiento íntegro del Design System.
+  - [x] Construir **Repositorio Histórico (`HU-11`)**: Data Table con Zebra-striping (`even:bg-slate-50`), `hover:bg-blue-50` y **paginación de máximo 15 registros por vista**, filtrado por semestre, programa, unidad didáctica y tipo (`Escenario 1`), modal de vista previa y descarga PDF desde `contenido_json` (`Escenario 2`, `RN-02`), visibilidad por rol (`RN-03`) y bloqueo estricto de **solo lectura** para semestres cerrados (`semestre_cerrado = 1`, `Escenario 3`, `RN-01`).
+  - [x] **Pruebas E2E en Docker (Sprint 4):** Validar en `http://localhost:8080` todos los escenarios de `HU-10`, `HU-11` y el cumplimiento íntegro del Design System.

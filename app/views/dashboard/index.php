@@ -50,14 +50,16 @@
             </p>
         </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/repositorio') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Docs Académicos</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Docs Académicos</span>
                 <span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-2 rounded-lg">auto_awesome</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['documentos_generados'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Sílabos, Sesiones y Rúbricas</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Repositorio (HU-11) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
 
         <a href="<?= url('/admin/auditoria') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
@@ -162,14 +164,16 @@
             </p>
         </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/repositorio') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Documentos Aprobados</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Documentos Aprobados</span>
                 <span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-2 rounded-lg">task_alt</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['documentos_aprobados'] ?></p>
-            <p class="text-xs text-emerald-600 font-medium mt-1">100% alineados al CNOF</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Abrir Repositorio (HU-11) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
     </div>
 
 <?php else: ?>
@@ -206,14 +210,16 @@
             </p>
         </a>
 
-        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+        <a href="<?= url('/docente/evaluacion') ?>" class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:border-blue-400 transition group">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Instrumentos (HU-10)</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-blue-700">Instrumentos (HU-10)</span>
                 <span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-2 rounded-lg">rule</span>
             </div>
             <p class="text-2xl font-bold text-slate-900 mt-2"><?= (int)$stats['instrumentos'] ?></p>
-            <p class="text-xs text-slate-500 mt-1">Rúbricas y Listas (20 pts)</p>
-        </div>
+            <p class="text-xs text-blue-600 font-medium mt-1 flex items-center gap-1">
+                Rúbricas y Listas (20 pts) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </p>
+        </a>
     </div>
 
     <!-- Tabla de Unidades Didácticas Asignadas al Docente -->

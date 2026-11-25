@@ -322,4 +322,232 @@ class DocumentoAcademicoModel
         );
         return $stmt->execute([':id' => $id]);
     }
+
+    /**
+     * Lista todas las Sesiones de Aprendizaje disponibles para un docente (o toda la institución si es Director/Admin)
+     * para el selector de origen de Instrumentos de Evaluación (HU-10 Escenario 1).
+     */
+    public function getAvailableSessionsForUser(int $userId, string $rol, int $institucionId): array
+    {
+        $whereUser = ($rol === 'Administrador' || $rol === 'Director')
+            ? 'pe.institucion_id = :inst_id'
+            : 'du.usuario_id = :user_id AND pe.institucion_id = :inst_id';
+
+        $sql = "SELECT
+                    da.id AS sesion_id,
+                    da.docente_unidad_id,
+                    da.indicador_id,
+                    da.codigo_documento,
+                    da.version,
+                    da.duracion_minutos,
+                    da.estado,
+                    da.contenido_json,
+                    du.semestre,
+                    ud.nombre AS unidad_nombre,
+                    pe.nombre_programa,
+                    pe.codigo_cnof,
+                    il.codigo_indicador,
+                    il.descripcion AS indicador_descripcion
+                FROM Documentos_Academicos da
+                INNER JOIN Docente_Unidad du ON da.docente_unidad_id = du.id
+                INNER JOIN Unidades_Didacticas ud ON du.unidad_id = ud.id
+                INNER JOIN Programas_Estudio pe ON ud.programa_id = pe.id
+                LEFT JOIN Indicadores_Logro il ON da.indicador_id = il.id
+                WHERE {$whereUser} AND da.tipo = 'Sesion' AND da.activo = 1
+                ORDER BY da.id DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $params = [':inst_id' => $institucionId];
+        if ($rol !== 'Administrador' && $rol !== 'Director') {
+            $params[':user_id'] = $userId;
+        }
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll();
+        foreach ($rows as &$r) {
+            $r['contenido_decoded'] = json_decode((string)$r['contenido_json'], true) ?: [];
+        }
+        return $rows;
+    }
+
+    /**
+     * Actualiza el contenido, subtipo y puntaje total de un Instrumento de Evaluación (HU-10 Escenario 4)
+     */
+    public function updateInstrumento(int $id, array $contenido, string $subtipo, int $puntajeTotal, ?string $nuevoEstado = null): bool
+    {
+        $current = $this->findById($id);
+        if (!$current) {
+            return false;
+        }
+
+        $verParts = explode('.', ltrim((string)$current['version'], 'v'));
+        $major = (int)($verParts[0] ?? 1);
+        $minor = (int)($verParts[1] ?? 0) + 1;
+        $newVersion = "v{$major}.{$minor}";
+
+        $estadoFinal = $nuevoEstado ?? $current['estado'];
+        $fechaAprob = ($estadoFinal === 'Aprobado' && empty($current['fecha_aprobacion']))
+            ? date('Y-m-d H:i:s')
+            : $current['fecha_aprobacion'];
+
+        $sql = "UPDATE Documentos_Academicos
+                SET contenido_json = :json,
+                    subtipo_instrumento = :subtipo,
+                    puntaje_total = :puntaje,
+                    version = :version,
+                    estado = :estado,
+                    fecha_aprobacion = :fecha_aprob
+                WHERE id = :id";
+
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            ':json'        => json_encode($contenido, JSON_UNESCAPED_UNICODE),
+            ':subtipo'     => $subtipo,
+            ':puntaje'     => $puntajeTotal,
+            ':version'     => $newVersion,
+            ':estado'      => $estadoFinal,
+            ':fecha_aprob' => $fechaAprob,
+            ':id'          => $id,
+        ]);
+    }
+
+    /**
+     * Consulta paginada (máx. 15 registros por página) del Repositorio Histórico de Documentos Académicos (HU-11)
+     * respetando el control de acceso por rol (RN-03) y filtros multicriterio (Escenario 1).
+     */
+    public function getRepositoryDocuments(int $userId, string $rol, int $institucionId, array $filters = [], int $page = 1): array
+    {
+        $conditions = ['da.activo = 1', 'pe.institucion_id = :inst_id'];
+        $params = [':inst_id' => $institucionId];
+
+        // RN-03: Un docente visualiza sus unidades asignadas; Director y Administrador consolidan todo el IESTP
+        if ($rol === 'Docente') {
+            $conditions[] = 'du.usuario_id = :user_id';
+            $params[':user_id'] = $userId;
+        }
+
+        if (!empty($filters['semestre'])) {
+            $conditions[] = 'du.semestre = :semestre';
+            $params[':semestre'] = $filters['semestre'];
+        }
+        if (!empty($filters['programa_id'])) {
+            $conditions[] = 'pe.id = :prog_id';
+            $params[':prog_id'] = (int)$filters['programa_id'];
+        }
+        if (!empty($filters['unidad_id'])) {
+            $conditions[] = 'ud.id = :unidad_id';
+            $params[':unidad_id'] = (int)$filters['unidad_id'];
+        }
+        if (!empty($filters['tipo'])) {
+            $conditions[] = 'da.tipo = :tipo';
+            $params[':tipo'] = $filters['tipo'];
+        }
+        if (!empty($filters['estado'])) {
+            $conditions[] = 'da.estado = :estado';
+            $params[':estado'] = $filters['estado'];
+        }
+
+        $whereClause = implode(' AND ', $conditions);
+
+        // Total para paginación
+        $countSql = "SELECT COUNT(*)
+                     FROM Documentos_Academicos da
+                     INNER JOIN Docente_Unidad du ON da.docente_unidad_id = du.id
+                     INNER JOIN Usuarios u ON du.usuario_id = u.id
+                     INNER JOIN Unidades_Didacticas ud ON du.unidad_id = ud.id
+                     INNER JOIN Programas_Estudio pe ON ud.programa_id = pe.id
+                     WHERE {$whereClause}";
+        $stmtCount = $this->db->prepare($countSql);
+        $stmtCount->execute($params);
+        $totalItems = (int)$stmtCount->fetchColumn();
+
+        $perPage = ITEMS_PER_PAGE;
+        $totalPages = max(1, (int)ceil($totalItems / $perPage));
+        $page = max(1, min($page, $totalPages));
+        $offset = ($page - 1) * $perPage;
+
+        $sql = "SELECT
+                    da.id,
+                    da.docente_unidad_id,
+                    da.documento_padre_id,
+                    da.indicador_id,
+                    da.codigo_documento,
+                    da.tipo,
+                    da.subtipo_instrumento,
+                    da.version,
+                    da.duracion_minutos,
+                    da.puntaje_total,
+                    da.latencia_ia_segundos,
+                    da.contenido_json,
+                    da.fecha_generacion,
+                    da.fecha_aprobacion,
+                    da.estado,
+                    du.semestre,
+                    du.semestre_cerrado,
+                    u.nombre AS docente_nombre,
+                    ud.id AS unidad_id,
+                    ud.nombre AS unidad_nombre,
+                    pe.id AS programa_id,
+                    pe.nombre_programa,
+                    pe.codigo_cnof
+                FROM Documentos_Academicos da
+                INNER JOIN Docente_Unidad du ON da.docente_unidad_id = du.id
+                INNER JOIN Usuarios u ON du.usuario_id = u.id
+                INNER JOIN Unidades_Didacticas ud ON du.unidad_id = ud.id
+                INNER JOIN Programas_Estudio pe ON ud.programa_id = pe.id
+                WHERE {$whereClause}
+                ORDER BY da.fecha_generacion DESC, da.id DESC
+                LIMIT {$perPage} OFFSET {$offset}";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        $items = $stmt->fetchAll();
+
+        foreach ($items as &$item) {
+            $item['contenido_decoded'] = json_decode((string)$item['contenido_json'], true) ?: [];
+            // RN-01: Determinar si el documento es estrictamente de Solo Lectura
+            $item['es_solo_lectura'] = ((int)$item['semestre_cerrado'] === 1);
+        }
+
+        return [
+            'items'       => $items,
+            'total_items' => $totalItems,
+            'total_pages' => $totalPages,
+            'current_page'=> $page,
+        ];
+    }
+
+    /**
+     * Lista los semestres distintos registrados en la institución para el filtro de HU-11
+     */
+    public function getDistinctSemestres(int $institucionId): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT DISTINCT du.semestre, du.semestre_cerrado
+             FROM Docente_Unidad du
+             INNER JOIN Unidades_Didacticas ud ON du.unidad_id = ud.id
+             INNER JOIN Programas_Estudio pe ON ud.programa_id = pe.id
+             WHERE pe.institucion_id = :inst_id
+             ORDER BY du.semestre DESC"
+        );
+        $stmt->execute([':inst_id' => $institucionId]);
+        return $stmt->fetchAll();
+    }
+
+    /**
+     * Permite al Director o Administrador cerrar o reabrir un semestre lectivo para activar la protección de solo lectura (HU-11 Escenario 3 y RN-01)
+     */
+    public function toggleSemestreCerrado(int $institucionId, string $semestre, int $cerrado): bool
+    {
+        $sql = "UPDATE Docente_Unidad du
+                INNER JOIN Unidades_Didacticas ud ON du.unidad_id = ud.id
+                INNER JOIN Programas_Estudio pe ON ud.programa_id = pe.id
+                SET du.semestre_cerrado = :cerrado
+                WHERE pe.institucion_id = :inst_id AND du.semestre = :semestre";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            ':cerrado'  => $cerrado ? 1 : 0,
+            ':inst_id'  => $institucionId,
+            ':semestre' => $semestre,
+        ]);
+    }
 }

@@ -32,7 +32,9 @@ use App\Controllers\AuthController;
 use App\Controllers\BackupController;
 use App\Controllers\CnofController;
 use App\Controllers\DashboardController;
+use App\Controllers\EvaluacionController;
 use App\Controllers\InstitucionController;
+use App\Controllers\RepositorioController;
 use App\Controllers\SesionController;
 use App\Controllers\SilaboController;
 use App\Controllers\UsuarioCrudController;
@@ -104,5 +106,18 @@ $router->post('/docente/sesion/generate', [SesionController::class, 'generate'],
 $router->post('/docente/sesion/regenerate-block', [SesionController::class, 'regenerateBlock'], ['Administrador', 'Director', 'Docente']);
 $router->post('/docente/sesion/save', [SesionController::class, 'save'], ['Administrador', 'Director', 'Docente']);
 $router->get('/docente/sesion/export', [SesionController::class, 'export'], ['Administrador', 'Director', 'Docente']);
+
+// =========================================================================
+// SPRINT 4: INSTRUMENTOS VIGESIMALES (HU-10), EXPORTACIÓN Y REPOSITORIO (HU-11)
+// =========================================================================
+// HU-10: Generación Asistida de Instrumentos de Evaluación (Listas de Cotejo y Rúbricas Analíticas de 20 pts)
+$router->get('/docente/evaluacion', [EvaluacionController::class, 'index'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/evaluacion/generate', [EvaluacionController::class, 'generate'], ['Administrador', 'Director', 'Docente']);
+$router->post('/docente/evaluacion/save', [EvaluacionController::class, 'save'], ['Administrador', 'Director', 'Docente']);
+$router->get('/docente/evaluacion/export', [EvaluacionController::class, 'export'], ['Administrador', 'Director', 'Docente']);
+
+// HU-11: Repositorio Histórico de Sílabos, Sesiones e Instrumentos de Evaluación
+$router->get('/repositorio', [RepositorioController::class, 'index'], ['Administrador', 'Director', 'Docente']);
+$router->post('/repositorio/toggle-semestre', [RepositorioController::class, 'toggleSemestre'], ['Administrador', 'Director']);
 
 $router->dispatch();

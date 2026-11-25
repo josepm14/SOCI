@@ -243,6 +243,12 @@ class SesionController extends Controller
             $this->redirect('/docente/sesion');
         }
 
+        // HU-11 RN-01: Protección de Solo Lectura para Semestres Cerrados
+        if ((int)($doc['semestre_cerrado'] ?? 0) === 1) {
+            $this->setFlash('error', 'Inmutabilidad de Semestre Cerrado (HU-11 RN-01): Esta sesión pertenece a un semestre concluido y es estrictamente de solo lectura.');
+            $this->redirect('/docente/sesion?du_id=' . $duId . '&doc_id=' . $docId);
+        }
+
         $duracionTotal = max(60, (int)($_POST['duracion_minutos'] ?? $doc['duracion_minutos'] ?? 180));
         $content = $doc['contenido_decoded'];
 

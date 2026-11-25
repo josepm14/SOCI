@@ -164,6 +164,12 @@ class SilaboController extends Controller
             $this->redirect('/docente/silabo');
         }
 
+        // HU-11 RN-01: Protección de Solo Lectura para Semestres Cerrados
+        if ((int)($doc['semestre_cerrado'] ?? 0) === 1) {
+            $this->setFlash('error', 'Inmutabilidad de Semestre Cerrado (HU-11 RN-01): Este sílabo pertenece a un semestre concluido y es estrictamente de solo lectura.');
+            $this->redirect('/docente/silabo?du_id=' . $duId . '&doc_id=' . $docId);
+        }
+
         $currentContent = $doc['contenido_decoded'];
         if (empty($currentContent['programacion_semanal'])) {
             $currentContent = array_merge($ragService->generateSilabo($duId, false)['contenido'], $currentContent);

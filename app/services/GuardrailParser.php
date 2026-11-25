@@ -219,4 +219,71 @@ class GuardrailParser
             'expected_minutos' => $expectedDurationMinutos,
         ];
     }
+
+    /**
+     * Valida un Instrumento de Evaluación (Lista de Cotejo o Rúbrica Analítica) en escala vigesimal de 20 puntos (HU-10).
+     *
+     * @param array $instrumentoData JSON decodificado del instrumento generado o editado
+     * @param array $sesionPadre Datos de la Sesión de Aprendizaje vinculada (HU-10 Escenario 1 y RN-02)
+     * @return array ['valid' => bool, 'errors' => string[], 'score_mismatch' => bool, 'total_puntaje' => int]
+     */
+    public static function validateInstrumento(array $instrumentoData, array $sesionPadre = []): array
+    {
+        $errors = [];
+        $scoreMismatch = false;
+
+        $subtipo = (string)($instrumentoData['subtipo_instrumento'] ?? 'Lista_Cotejo');
+        if (!in_array($subtipo, ['Lista_Cotejo', 'Rubrica_Analitica'], true)) {
+            $errors[] = 'El tipo de instrumento debe ser "Lista_Cotejo" o "Rubrica_Analitica" (HU-10 Escenario 2).';
+        }
+
+        $criterios = $instrumentoData['criterios'] ?? [];
+        if (empty($criterios) || !is_array($criterios)) {
+            $errors[] = 'El instrumento de evaluación debe contener criterios de desempeño alineados a la sesión.';
+        }
+
+        $sumaPuntaje = 0;
+        foreach ($criterios as $idx => $crit) {
+            $num = $idx + 1;
+            $desc = trim((string)($crit['criterio'] ?? ''));
+            $pts = (int)($crit['puntaje_maximo'] ?? 0);
+
+            if ($desc === '') {
+                $errors[] = "El criterio N.° {$num} no puede tener descripción vacía.";
+            }
+            if ($pts <= 0) {
+                $errors[] = "El criterio N.° {$num} debe tener un puntaje máximo mayor a 0.";
+            }
+            if ($subtipo === 'Rubrica_Analitica') {
+                $niveles = $crit['niveles'] ?? [];
+                if (empty($niveles['inicio']) || empty($niveles['proceso']) || empty($niveles['logrado'])) {
+                    $errors[] = "El criterio N.° {$num} de la Rúbrica Analítica requiere descriptores para los niveles Inicio, Proceso y Logrado.";
+                }
+            }
+            $sumaPuntaje += $pts;
+        }
+
+        // HU-10 Escenario 4 y RN-01: Sistema Vigesimal Obligatorio (20 puntos exactos)
+        if ($sumaPuntaje !== 20) {
+            $scoreMismatch = true;
+            $errors[] = 'El instrumento de evaluación debe totalizar 20 puntos.';
+        }
+
+        // HU-10 Escenario 1 y RN-02: Alineamiento constructivo con el Indicador de Logro de la Sesión
+        if (!empty($sesionPadre['indicador_logro'])) {
+            $expectedInd = trim((string)$sesionPadre['indicador_logro']);
+            $currentInd = trim((string)($instrumentoData['indicador_logro'] ?? ''));
+            if ($expectedInd !== '' && $currentInd !== '' && mb_strtolower($expectedInd, 'UTF-8') !== mb_strtolower($currentInd, 'UTF-8')) {
+                $errors[] = 'RN-02 Violación Antialucinación: El indicador de logro del instrumento no coincide con el de la Sesión de Aprendizaje vinculada.';
+            }
+        }
+
+        return [
+            'valid'          => empty($errors),
+            'errors'         => array_values(array_unique($errors)),
+            'score_mismatch' => $scoreMismatch,
+            'total_puntaje'  => $sumaPuntaje,
+            'expected_score' => 20,
+        ];
+    }
 }

@@ -207,21 +207,21 @@
                         </span>
                         <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'sesion' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-09</span>
                     </a>
-                    <a href="<?= url('/dashboard') ?>#evaluacion"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/docente/evaluacion') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'evaluacion' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">rule</span>
                             <span>Instrumentos (20 pts)</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-10</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'evaluacion' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-10</span>
                     </a>
-                    <a href="<?= url('/dashboard') ?>#repositorio"
-                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <a href="<?= url('/repositorio') ?>"
+                       class="min-h-[40px] px-3 py-2 rounded-md flex items-center justify-between text-sm font-medium transition <?= ($activeMenu ?? '') === 'repositorio' ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100' ?>">
                         <span class="flex items-center gap-3">
                             <span class="material-symbols-outlined text-xl">folder_managed</span>
                             <span>Repositorio Histórico</span>
                         </span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">HU-11</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded <?= ($activeMenu ?? '') === 'repositorio' ? 'bg-blue-800 text-blue-100' : 'bg-slate-100 text-slate-500' ?>">HU-11</span>
                     </a>
                 <?php endif; ?>
 
